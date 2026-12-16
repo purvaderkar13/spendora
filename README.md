@@ -2,6 +2,8 @@
 
 **Track Every Paisa. Own Every Dream.**
 
+**Open it here:** <https://spendora-itnl.onrender.com> (the first visit can take about a minute)
+
 A money companion for students. It tracks expenses against a monthly allowance, with
 budgets, savings goals, charts and simple insights.
 
