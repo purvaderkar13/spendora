@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Spendora</title>
+  <meta name="description" content="Your Spendora dashboard.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="helpers.js"></script>
+  <script src="theme.js"></script>
+</head>
+<body class="app">
+  <a class="skip" href="#page-title">Skip to Content</a>
+
+  <aside id="sidebar">
+    <div class="side-top">
+      <a class="brand" href="index.html" title="Spendora Homepage"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect class="logo-wallet" x="2" y="7" width="28" height="20" rx="6"/><circle class="logo-coin" cx="22.8" cy="17" r="4.4"/><path class="logo-mark" d="M14 13.2c-1-1.3-2.4-1.9-4-1.9-2.2 0-3.7 1-3.7 2.7 0 3.6 7.9 1.9 7.9 5.6 0 1.8-1.6 2.9-3.9 2.9-1.8 0-3.4-.7-4.3-2.1"/></svg><span>Spendora</span></a>
+      <button type="button" class="icon-button" id="close-sidebar" aria-label="Close Menu"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+    </div>
+    <nav aria-label="Dashboard" id="side-links">
+      <a href="#overview" title="Overview"><svg class="icon" aria-hidden="true"><use href="icons.svg#overview"/></svg><span>Overview</span></a>
+      <a href="#transactions" title="Transactions"><svg class="icon" aria-hidden="true"><use href="icons.svg#transactions"/></svg><span>Transactions</span></a>
+      <a href="#budgets" title="Budgets"><svg class="icon" aria-hidden="true"><use href="icons.svg#budgets"/></svg><span>Budgets</span></a>
+      <a href="#goals" title="Savings Goals"><svg class="icon" aria-hidden="true"><use href="icons.svg#goals"/></svg><span>Savings Goals</span></a>
+      <a href="#analytics" title="Analytics"><svg class="icon" aria-hidden="true"><use href="icons.svg#analytics"/></svg><span>Analytics</span></a>
+      <a href="#comparison" title="Monthly Comparison"><svg class="icon" aria-hidden="true"><use href="icons.svg#comparison"/></svg><span>Monthly Comparison</span></a>
+      <a href="#moneymate" title="MoneyMate"><svg class="icon" aria-hidden="true"><use href="icons.svg#moneymate"/></svg><span>MoneyMate</span></a>
+      <a href="#lending" title="Money Lent"><svg class="icon" aria-hidden="true"><use href="icons.svg#lending"/></svg><span>Money Lent</span></a>
+      <a href="#settings" title="Settings"><svg class="icon" aria-hidden="true"><use href="icons.svg#settings"/></svg><span>Settings</span></a>
+    </nav>
+    <div class="side-bottom">
+      <a class="profile" href="#settings" title="Profile"><span class="avatar" aria-hidden="true"></span><span class="profile-name"></span></a>
+      <button type="button" class="icon-button theme-switch" role="switch" aria-label="Dark Theme"><svg class="icon" aria-hidden="true"><use href="icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="icons.svg#sun"/></svg></button>
+      <button type="button" class="icon-button" id="logout" aria-label="Log Out" title="Log Out"><svg class="icon" aria-hidden="true"><use href="icons.svg#logout"/></svg></button>
+    </div>
+  </aside>
+  <div id="scrim" hidden></div>
+
+  <div class="app-main">
+    <p id="demo-bar" hidden><span><strong>Demo Data</strong> These records are invented. Changes you make here are temporary.</span> <a href="login.html#signup">Create Your Account</a></p>
+
+    <header class="topbar">
+      <button type="button" class="icon-button" id="open-sidebar" aria-label="Open Menu" aria-expanded="false" aria-controls="sidebar"><svg class="icon" aria-hidden="true"><use href="icons.svg#menu"/></svg></button>
+      <div class="title-area">
+        <h1 id="page-title" tabindex="-1">Overview</h1>
+        <p class="muted" id="page-note"></p>
+      </div>
+      <label id="month-field"><svg class="icon" aria-hidden="true"><use href="icons.svg#calendar"/></svg><span class="visually-hidden">Month</span><select id="month"></select></label>
+      <div class="notices">
+        <button type="button" class="icon-button" id="notice-button" aria-expanded="false" aria-controls="notice-list"><svg class="icon" aria-hidden="true"><use href="icons.svg#bell"/></svg><span id="notice-count" aria-hidden="true"></span></button>
+        <div id="notice-list" class="card" hidden></div>
+      </div>
+      <a class="avatar" href="#settings" aria-label="Profile and Settings"></a>
+    </header>
+
+    <main>
+      <div id="loading" role="status" aria-label="Loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton tall"></div></div>
+      <div id="load-error" class="card empty" hidden><p></p></div>
+
+      <div id="page-overview" class="page" hidden>
+        <div class="button-row quick-actions">
+          <button type="button" class="primary" data-action="expense"><svg class="icon" aria-hidden="true"><use href="icons.svg#plus"/></svg>Add Expense</button>
+          <button type="button" data-action="income"><svg class="icon" aria-hidden="true"><use href="icons.svg#income"/></svg>Add Income</button>
+          <a class="button" href="#budgets"><svg class="icon" aria-hidden="true"><use href="icons.svg#budgets"/></svg>Set Budget</a>
+          <button type="button" data-action="goal"><svg class="icon" aria-hidden="true"><use href="icons.svg#goals"/></svg>Create Savings Goal</button>
+        </div>
+        <div id="start-card" class="card start-card">
+          <div><h2>Start With Your Monthly Allowance</h2><p class="muted">Enter how much money you have this month, and Spendora will show what is left to spend.</p></div>
+          <a class="button primary" href="#budgets">Set Monthly Allowance</a>
+        </div>
+        <div class="grid four">
+          <div class="card stat "><p class="stat-label"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#wallet"/></svg></span>Monthly Allowance</p><p class="stat-value" id="allowance"></p><p class="stat-note" id="allowance-note"></p></div>
+          <div class="card stat "><p class="stat-label"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#transactions"/></svg></span>Total Spent</p><p class="stat-value" id="spent"></p><p class="stat-note" id="spent-note"></p></div>
+          <div class="card stat featured"><p class="stat-label"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#savings"/></svg></span>Available Balance</p><p class="stat-value" id="available"></p><p class="stat-note" id="available-note"></p></div>
+          <div class="card stat "><p class="stat-label"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#goals"/></svg></span>Total Savings</p><p class="stat-value" id="saved"></p><p class="stat-note" id="saved-note"></p></div>
+        </div>
+        <div class="grid wide-left">
+          <section class="card">
+            <h2>Where Your Money Goes</h2>
+            <p class="muted small-text">Select a category to see its transactions.</p>
+            <div id="donut"></div>
+          </section>
+          <div class="stack">
+            <section class="card safe-card">
+              <p class="stat-label"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#shield"/></svg></span>Safe to Spend Each Day</p>
+              <p class="stat-value" id="safe"></p>
+              <p class="stat-note" id="safe-note"></p>
+            </section>
+            <section class="card">
+              <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#lightbulb"/></svg> Insights</h2>
+              <ul id="overview-insights" class="insights"></ul>
+            </section>
+          </div>
+        </div>
+        <div class="grid two">
+          <section class="card">
+            <div class="card-head"><h2>Your Monthly Budget</h2><a class="button small" href="#budgets">Manage Budgets</a></div>
+            <div id="overview-budgets" class="budget-list"></div>
+          </section>
+          <section class="card">
+            <h2>Your Spending Journey</h2>
+            <p class="muted small-text">Six months. Select a month to open it.</p>
+            <div class="trend"></div>
+          </section>
+        </div>
+        <section class="card">
+          <div class="card-head"><h2>Recent Activity</h2><a class="button small" href="#transactions">View All Transactions</a></div>
+          <div id="recent"></div>
+        </section>
+      </div>
+
+      <div id="page-transactions" class="page" hidden>
+        <div class="button-row">
+          <button type="button" class="primary" data-action="expense"><svg class="icon" aria-hidden="true"><use href="icons.svg#plus"/></svg>Add Expense</button>
+          <button type="button" data-action="income"><svg class="icon" aria-hidden="true"><use href="icons.svg#income"/></svg>Add Income</button>
+          <button type="button" data-action="import"><svg class="icon" aria-hidden="true"><use href="icons.svg#upload"/></svg>Import CSV</button>
+          <a class="button" href="/api/export" download><svg class="icon" aria-hidden="true"><use href="icons.svg#download"/></svg>Export Expenses</a>
+        </div>
+        <section class="card">
+          <form id="filters" aria-label="Filter Transactions">
+            <label class="search-field">Search <input type="search" name="search" placeholder="Description or note"></label>
+            <label>Show <select name="show"><option value="">All Transactions</option><option value="expense">Expenses</option><option value="income">Income</option><option value="flagged">To Review</option></select></label>
+            <label>Category <select name="category"></select></label>
+            <label>Payment Method <select name="method"><option value="">All Methods</option><option>UPI</option><option>Cash</option><option>Debit Card</option><option>Credit Card</option><option>Other</option></select></label>
+            <label>From <input type="date" name="from"></label>
+            <label>To <input type="date" name="to"></label>
+            <label>Sort By <select name="sort"><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="highest">Highest Amount</option><option value="lowest">Lowest Amount</option></select></label>
+            <button type="reset">Clear Filters</button>
+          </form>
+          <p id="transaction-count" class="muted" role="status"></p>
+          <div id="transaction-table"></div>
+          <button type="button" id="show-more" class="wide">Show More</button>
+          <details class="rules">
+            <summary>How Transactions Are Chosen for Review</summary>
+            <ul>
+              <li>Repeated: the same date, description and amount appears more than once.</li>
+              <li>Unusually large: the amount is more than 3 times the middle value (median) of its category. The category needs at least 5 expenses.</li>
+            </ul>
+            <p>A flag is only a reminder to look again. It is not proof of a mistake or fraud.</p>
+          </details>
+        </section>
+      </div>
+
+      <div id="page-budgets" class="page" hidden>
+        <div class="grid five" id="budget-stats"></div>
+        <form id="budget-form" class="card">
+          <div class="card-head">
+            <div><h2 id="budget-heading"></h2><p class="muted small-text" id="budget-source"></p></div>
+          </div>
+          <label class="allowance-field">Monthly Allowance (₹) <input type="number" inputmode="decimal" step="0.01" max="10000000" min="0" name="allowance" id="allowance-input" required></label>
+          <p id="allocation" role="status"></p>
+          <h3>Spending Categories</h3>
+          <div id="budget-rows" class="budget-list"></div>
+          <div class="add-category">
+            <label>New Category <input type="text" id="new-category" maxlength="40" autocomplete="off"></label>
+            <button type="button" id="add-category"><svg class="icon" aria-hidden="true"><use href="icons.svg#plus"/></svg>Add Category</button>
+          </div>
+          <h3>Set Aside</h3>
+          <p class="muted small-text">Money you plan to keep. To record money you have saved, add it to a savings goal.</p>
+          <div id="saving-rows" class="budget-list"></div>
+          <p class="form-error" role="alert"></p>
+          <button type="submit" class="primary">Save Budget</button>
+        </form>
+      </div>
+
+      <div id="page-goals" class="page" hidden>
+        <div class="card-head intro"><div><h2>Big Dreams Start With Small Savings.</h2><p class="muted" id="goal-summary"></p></div>
+          <button type="button" class="primary" data-action="goal"><svg class="icon" aria-hidden="true"><use href="icons.svg#plus"/></svg>Create New Goal</button></div>
+        <div id="goal-cards" class="grid three"></div>
+        <div class="grid two">
+          <section class="card">
+            <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#flag"/></svg> No-Spend Challenge</h2>
+            <div id="challenge"></div>
+          </section>
+          <section class="card">
+            <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#star"/></svg> Achievements</h2>
+            <p class="muted" id="streak"></p>
+            <ul id="badges"></ul>
+          </section>
+        </div>
+      </div>
+
+      <div id="page-analytics" class="page" hidden>
+        <div class="card-head intro"><h2>Understand Your Spending Habits.</h2><a class="button" href="#comparison"><svg class="icon" aria-hidden="true"><use href="icons.svg#comparison"/></svg>Compare Two Months</a></div>
+        <div class="grid four" id="analytics-stats"></div>
+        <div class="grid two">
+          <section class="card"><h2>Spending by Category</h2><div id="category-bars"></div></section>
+          <section class="card"><h2>Spending, Savings and Allowance</h2><p class="muted small-text">Six months. Select a month to open it.</p><div class="trend"></div></section>
+          <section class="card"><h2>Weekday and Weekend Spending</h2><p class="muted small-text">Average for each day.</p><div id="week-bars"></div></section>
+          <section class="card"><h2>Needs and Wants</h2><p class="muted small-text">Mark an expense as a need or want when you add it.</p><div id="needs"></div></section>
+        </div>
+        <section class="card"><h2><svg class="icon" aria-hidden="true"><use href="icons.svg#lightbulb"/></svg> Insights</h2><ul id="analytics-insights" class="insights"></ul></section>
+      </div>
+
+      <div id="page-comparison" class="page" hidden>
+        <section class="card">
+          <div class="compare-selects">
+            <label>First Month <select id="first-month"></select></label>
+            <label>Second Month <select id="second-month"></select></label>
+          </div>
+          <p id="compare-insight" role="status"></p>
+        </section>
+        <div id="compare-results"></div>
+      </div>
+
+      <div id="page-moneymate" class="page" hidden>
+        <section class="card chat">
+          <p class="chat-about"><svg class="icon" aria-hidden="true"><use href="icons.svg#lightbulb"/></svg> MoneyMate uses fixed rules and your own records. It is not AI, and its answers are not financial advice.</p>
+          <div id="chat-log" role="log" tabindex="0" aria-label="Conversation"></div>
+          <div id="suggestions" class="button-row" aria-label="Suggested Questions"></div>
+          <form id="chat-form">
+            <input type="text" name="question" maxlength="300" aria-label="Your Question" placeholder="Ask about your money" autocomplete="off" required>
+            <button type="submit" class="primary" aria-label="Send"><svg class="icon" aria-hidden="true"><use href="icons.svg#send"/></svg></button>
+          </form>
+        </section>
+      </div>
+
+      <div id="page-lending" class="page" hidden>
+        <p class="card private-note"><svg class="icon" aria-hidden="true"><use href="icons.svg#lock"/></svg><span><strong>Private Device Data.</strong> These records stay in this browser. They are never sent to the server, and everyone who uses this browser can see them.</span></p>
+        <section class="card">
+          <div class="card-head">
+            <div><p class="muted">Owed to You</p><p class="stat-value" id="lending-total"></p><p class="muted" id="owed-note"></p></div>
+            <div class="button-row">
+              <button type="button" class="primary" id="add-loan"><svg class="icon" aria-hidden="true"><use href="icons.svg#plus"/></svg>Add Record</button>
+              <button type="button" id="clear-loans"><svg class="icon" aria-hidden="true"><use href="icons.svg#delete"/></svg>Clear All Records</button>
+            </div>
+          </div>
+          <dl id="people"></dl>
+          <p id="no-loans" class="empty">No records yet. Select “Add Record” to note money you have lent.</p>
+          <table id="loan-table">
+            <thead><tr><th scope="col">Name</th><th scope="col">Date</th><th scope="col" class="number">Lent</th><th scope="col" class="number">Repaid</th><th scope="col" class="number">Remaining</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody id="loans"></tbody>
+          </table>
+        </section>
+      </div>
+
+      <div id="page-settings" class="page" hidden>
+        <div class="grid two">
+          <section class="card"><h2>Profile</h2>
+            <form id="profile-form" class="form-stack"><label>Name <input type="text" name="name" maxlength="60" autocomplete="name" required></label><p class="muted" id="profile-email"></p><p class="form-error" role="alert"></p><button type="submit" class="primary">Save Name</button></form></section>
+          <section class="card" id="password-card"><h2>Password</h2>
+            <form id="password-form" class="form-stack"><label>Current Password <input type="password" name="current" autocomplete="current-password" required></label><label>New Password <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" required></label><p class="form-error" role="alert"></p><button type="submit" class="primary">Change Password</button></form></section>
+          <section class="card"><h2>Appearance</h2><p class="muted">Switch between light and dark. Your choice is remembered in this browser.</p><button type="button" class="theme-switch" role="switch" aria-label="Dark Theme"><span class="theme-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="icons.svg#sun"/></svg></span>Change Theme</button></section>
+          <section class="card"><h2>Your Data</h2><p class="muted">Export your expenses as a CSV file, or add expenses from one.</p>
+            <div class="button-row"><a class="button" href="/api/export" download><svg class="icon" aria-hidden="true"><use href="icons.svg#download"/></svg>Export Expenses</a><button type="button" data-action="import"><svg class="icon" aria-hidden="true"><use href="icons.svg#upload"/></svg>Import CSV</button></div></section>
+          <section class="card"><h2>Delete Account</h2><p class="muted">This deletes your profile, transactions, budgets and goals. It cannot be undone.</p><button type="button" id="delete-account" class="danger-button"><svg class="icon" aria-hidden="true"><use href="icons.svg#delete"/></svg>Delete Account</button></section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <button type="button" class="primary" id="quick-add" data-action="expense" aria-label="Add Expense" title="Add Expense"><svg class="icon" aria-hidden="true"><use href="icons.svg#plus"/></svg></button>
+
+  <nav id="bottom-nav" aria-label="Quick Navigation">
+    <a href="#overview"><svg class="icon" aria-hidden="true"><use href="icons.svg#overview"/></svg><span>Overview</span></a>
+    <a href="#transactions"><svg class="icon" aria-hidden="true"><use href="icons.svg#transactions"/></svg><span>Transactions</span></a>
+    <a href="#budgets"><svg class="icon" aria-hidden="true"><use href="icons.svg#budgets"/></svg><span>Budgets</span></a>
+    <a href="#goals"><svg class="icon" aria-hidden="true"><use href="icons.svg#goals"/></svg><span>Goals</span></a>
+    <button type="button" id="more-button" aria-expanded="false" aria-controls="sidebar"><svg class="icon" aria-hidden="true"><use href="icons.svg#menu"/></svg><span>More</span></button>
+  </nav>
+
+  <!-- ---------- Pop-up forms ---------- -->
+
+  <div id="dialog-scrim" hidden></div>
+  <dialog id="transaction-dialog" aria-labelledby="transaction-title">
+    <form id="transaction-form" >
+      <div class="dialog-head">
+        <h2 id="transaction-title">Add Expense</h2>
+        <button type="button" class="icon-button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+      </div>
+      <label>Amount (₹) <input type="number" inputmode="decimal" step="0.01" max="10000000" name="amount" min="0.01" required></label>
+      <label>Description <input type="text" name="description" maxlength="100" autocomplete="off" required></label>
+      <label class="expense-only">Category <select name="category"></select></label>
+      <label id="custom-category">New Category Name <input type="text" name="custom" maxlength="40" autocomplete="off"></label>
+      <div class="two-fields">
+        <label>Date <input type="date" name="date" required></label>
+        <label>Payment Method <select name="method"><option>UPI</option><option>Cash</option><option>Debit Card</option><option>Credit Card</option><option>Other</option></select></label>
+      </div>
+      <fieldset class="expense-only choices">
+        <legend>Need or Want (Optional)</legend>
+        <label><input type="radio" name="need" value="Need"> Need</label>
+        <label><input type="radio" name="need" value="Want"> Want</label>
+        <label><input type="radio" name="need" value="" checked> Not Marked</label>
+      </fieldset>
+      <label>Notes (Optional) <textarea name="notes" maxlength="300" rows="2"></textarea></label>
+      <p class="form-error" role="alert"></p>
+      <div class="button-row dialog-buttons">
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="goal-dialog" aria-labelledby="goal-title">
+    <form id="goal-form" >
+      <div class="dialog-head">
+        <h2 id="goal-title">Create Savings Goal</h2>
+        <button type="button" class="icon-button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+      </div>
+      <label>Goal Name <input type="text" name="name" maxlength="60" autocomplete="off" required></label>
+      <div class="two-fields">
+        <label>Target Amount (₹) <input type="number" inputmode="decimal" step="0.01" max="10000000" name="target" min="0.01" required></label>
+        <label>Saved So Far (₹) <input type="number" inputmode="decimal" step="0.01" max="10000000" name="saved" min="0" value="0" required></label>
+      </div>
+      <label>Target Date <input type="date" name="target_date" required></label>
+      <fieldset class="choices icon-choices"><legend>Icon</legend>
+        <label title="Target"><input type="radio" name="icon" value="target" aria-label="Target" checked><span><svg class="icon" aria-hidden="true"><use href="icons.svg#target"/></svg></span></label>
+        <label title="Headphones"><input type="radio" name="icon" value="headphones" aria-label="Headphones"><span><svg class="icon" aria-hidden="true"><use href="icons.svg#headphones"/></svg></span></label>
+        <label title="Trip"><input type="radio" name="icon" value="plane" aria-label="Trip"><span><svg class="icon" aria-hidden="true"><use href="icons.svg#plane"/></svg></span></label>
+        <label title="Laptop"><input type="radio" name="icon" value="laptop" aria-label="Laptop"><span><svg class="icon" aria-hidden="true"><use href="icons.svg#laptop"/></svg></span></label>
+        <label title="Emergency"><input type="radio" name="icon" value="shield" aria-label="Emergency"><span><svg class="icon" aria-hidden="true"><use href="icons.svg#shield"/></svg></span></label>
+        <label title="Study"><input type="radio" name="icon" value="book" aria-label="Study"><span><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg></span></label>
+        <label title="Shopping"><input type="radio" name="icon" value="shopping" aria-label="Shopping"><span><svg class="icon" aria-hidden="true"><use href="icons.svg#shopping"/></svg></span></label>
+      </fieldset>
+      <label>Description (Optional) <input type="text" name="description" maxlength="200" autocomplete="off"></label>
+      <p class="form-error" role="alert"></p>
+      <div class="button-row dialog-buttons">
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Save Goal</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="contribution-dialog" aria-labelledby="contribution-title">
+    <form id="contribution-form" >
+      <div class="dialog-head">
+        <h2 id="contribution-title">Add Money</h2>
+        <button type="button" class="icon-button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+      </div>
+      <label>Amount (₹) <input type="number" inputmode="decimal" step="0.01" max="10000000" name="amount" min="0.01" required></label>
+      <p class="muted small-text">This records money you have already put aside. Spendora does not move any money.</p>
+      <p class="form-error" role="alert"></p>
+      <div class="button-row dialog-buttons">
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Add Money</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <form id="import-form" >
+      <div class="dialog-head">
+        <h2 id="import-title">Import Expenses From CSV</h2>
+        <button type="button" class="icon-button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+      </div>
+      <label id="drop-area"><svg class="icon" aria-hidden="true"><use href="icons.svg#upload"/></svg><strong id="file-name">Choose a CSV file, or drop it here</strong><span class="muted small-text">Up to 2 MB</span><input type="file" name="file" accept=".csv,text/csv" required></label>
+      <details open><summary>CSV Format</summary>
+        <p>The first row must contain these four column names:</p>
+        <pre>date,description,category,amount
+2026-01-15,Canteen Lunch,Food,120
+2026-01-16,Notebook,Education,80</pre>
+        <p class="small-text">Dates use YYYY-MM-DD. Amounts use numbers only, without ₹ or commas. If any row has a problem, nothing is imported.</p>
+        <a download="spendora-template.csv" href="data:text/csv;charset=utf-8,date%2Cdescription%2Ccategory%2Camount%0A2026-01-15%2CCanteen%20Lunch%2CFood%2C120%0A">Download Template</a>
+      </details>
+      <p class="form-error" role="alert"></p>
+      <div class="button-row dialog-buttons">
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Import Expenses</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="loan-dialog" aria-labelledby="loan-title">
+    <form id="loan-form" method="dialog">
+      <div class="dialog-head">
+        <h2 id="loan-title">Add Record</h2>
+        <button type="button" class="icon-button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+      </div>
+      <label>Name <input type="text" id="loan-name" maxlength="60" pattern=".*\S.*" title="Enter a name" autocomplete="off" required></label>
+      <div class="two-fields">
+        <label>Amount Lent (₹) <input type="number" inputmode="decimal" step="0.01" max="10000000" id="loan-amount" min="0.01" required></label>
+        <label>Amount Repaid (₹) <input type="number" inputmode="decimal" step="0.01" max="10000000" id="loan-repaid" min="0" required></label>
+      </div>
+      <label>Date Lent <input type="date" id="loan-date" required></label>
+      <label>Note (Optional) <input type="text" id="loan-note" maxlength="120" autocomplete="off"></label>
+      <p class="form-error" role="alert"></p>
+      <div class="button-row dialog-buttons">
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Save Record</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form id="confirm-form" >
+      <div class="dialog-head">
+        <h2 id="confirm-title">Please Confirm</h2>
+        <button type="button" class="icon-button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="icons.svg#close"/></svg></button>
+      </div>
+      <p id="confirm-text"></p>
+      <p class="form-error" role="alert"></p>
+      <div class="button-row dialog-buttons">
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="tooltip" role="tooltip" hidden></div>
+  <p id="toast" role="status"></p>
+
+  <script src="motion.js"></script>
+  <script src="ui.js"></script>
+  <script src="charts.js"></script>
+  <script src="overview.js"></script>
+  <script src="transactions.js"></script>
+  <script src="budgets.js"></script>
+  <script src="goals.js"></script>
+  <script src="analytics.js"></script>
+  <script src="moneymate.js"></script>
+  <script src="lending.js"></script>
+  <script src="settings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

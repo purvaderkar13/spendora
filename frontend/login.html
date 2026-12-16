@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Spendora</title>
+  <meta name="description" content="Log in to Spendora or create an account.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  <script src="helpers.js"></script>
+  <script src="theme.js"></script>
+</head>
+<body class="login-page">
+  <header class="wrap nav-row">
+    <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect class="logo-wallet" x="2" y="7" width="28" height="20" rx="6"/><circle class="logo-coin" cx="22.8" cy="17" r="4.4"/><path class="logo-mark" d="M14 13.2c-1-1.3-2.4-1.9-4-1.9-2.2 0-3.7 1-3.7 2.7 0 3.6 7.9 1.9 7.9 5.6 0 1.8-1.6 2.9-3.9 2.9-1.8 0-3.4-.7-4.3-2.1"/></svg> Spendora</a>
+    <button type="button" class="icon-button theme-switch" role="switch" aria-label="Dark Theme"><svg class="icon" aria-hidden="true"><use href="icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="icons.svg#sun"/></svg></button>
+  </header>
+  <main id="main" class="card login-card">
+    <section id="login">
+      <h1>Welcome Back</h1>
+      <p class="muted">Log in to see how your money is doing.</p>
+      <form id="login-form">
+        <label>Email <input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+        <label>Password <input type="password" name="password" autocomplete="current-password" maxlength="128" required></label>
+        <p class="form-error" role="alert"></p>
+        <button type="submit" class="primary wide">Login</button>
+      </form>
+      <p>New to Spendora? <a href="#signup">Create an Account</a></p>
+    </section>
+
+    <section id="signup" hidden>
+      <h1>Create Your Account</h1>
+      <p class="muted">Start with an empty dashboard that is yours alone.</p>
+      <form id="signup-form">
+        <label>Name <input type="text" name="name" autocomplete="name" maxlength="60" required></label>
+        <label>Email <input type="email" name="email" autocomplete="username" maxlength="254" required></label>
+        <label>Password <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" aria-describedby="password-help" required></label>
+        <p class="muted small-text" id="password-help">Use at least 8 characters. Choose one you don’t use elsewhere, because it cannot be reset.</p>
+        <p class="form-error" role="alert"></p>
+        <button type="submit" class="primary wide">Create Account</button>
+      </form>
+      <p>Already have an account? <a href="#login">Login</a></p>
+    </section>
+
+    <p class="divider"><span>or</span></p>
+    <button type="button" class="wide" id="explore">Explore With Demo Data</button>
+    <p class="form-error" id="explore-error" role="alert"></p>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>

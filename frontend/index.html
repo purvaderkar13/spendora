@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spendora | Track Every Paisa. Own Every Dream.</title>
+  <meta name="description" content="A student money companion for expenses, budgets and savings goals.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  <script src="helpers.js"></script>
+  <script src="theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to Content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect class="logo-wallet" x="2" y="7" width="28" height="20" rx="6"/><circle class="logo-coin" cx="22.8" cy="17" r="4.4"/><path class="logo-mark" d="M14 13.2c-1-1.3-2.4-1.9-4-1.9-2.2 0-3.7 1-3.7 2.7 0 3.6 7.9 1.9 7.9 5.6 0 1.8-1.6 2.9-3.9 2.9-1.8 0-3.4-.7-4.3-2.1"/></svg> Spendora</a>
+      <nav id="site-nav" aria-label="Main">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#how">How It Works</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-button theme-switch" role="switch" aria-label="Dark Theme"><svg class="icon" aria-hidden="true"><use href="icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="icons.svg#sun"/></svg></button>
+        <a class="button quiet" id="login-link" href="login.html">Login</a>
+        <a class="button primary start-link" href="login.html#signup">Get Started</a>
+        <button type="button" class="icon-button" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true"><use href="icons.svg#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap" id="home">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>College Life Is Expensive. Managing Money Doesn’t Have To Be.</h1>
+          <p class="lead">Track your spending, manage your allowance and turn small savings into bigger possibilities.</p>
+          <div class="button-row">
+            <a class="button primary large start-link" href="login.html#signup">Get Started</a>
+            <button type="button" class="large" id="explore">Explore Dashboard</button>
+          </div>
+          <p class="form-error" id="explore-error" role="alert"></p>
+        </div>
+
+        <div class="hero-art">
+          <div class="phone" role="group" aria-label="Example app screen with sample figures">
+            <div class="phone-top">
+              <span>Spendora</span><span class="phone-note">Sample figures</span>
+            </div>
+            <div class="phone-window" id="phone-window">
+              <div class="phone-track" id="phone-track">
+                <div class="slide"><div class="slide-card">
+                  <p>Available Balance</p><strong>₹4,500</strong>
+                  <svg viewBox="0 0 240 56" aria-hidden="true"><path class="slide-area" d="M0 8 40 14 80 18 120 30 160 34 200 40 240 46V56H0z"/><path class="slide-line" d="M0 8 40 14 80 18 120 30 160 34 200 40 240 46"/></svg>
+                  <small>From a ₹10,000 allowance</small>
+                </div></div>
+                <div class="slide"><div class="slide-card">
+                  <p>Food Budget</p><strong>₹1,250 left</strong>
+                  <span class="art-meter"><span style="width: 50%"></span></span>
+                  <small>₹1,250 spent of ₹2,500</small>
+                </div></div>
+                <div class="slide"><div class="slide-card">
+                  <p>College Trip</p><strong>65% completed</strong>
+                  <span class="art-meter gold"><span style="width: 65%"></span></span>
+                  <small>₹3,250 saved of ₹5,000</small>
+                </div></div>
+                <div class="slide"><div class="slide-card">
+                  <p>Weekly Insight</p><strong>₹300 more saved</strong>
+                  <small>You spent less on snacks than last week.</small>
+                </div></div>
+              </div>
+            </div>
+            <div class="dots" id="phone-dots" role="group" aria-label="Example cards">
+              <button type="button" aria-label="Available Balance"></button>
+              <button type="button" aria-label="Food Budget"></button>
+              <button type="button" aria-label="College Trip"></button>
+              <button type="button" aria-label="Weekly Insight"></button>
+            </div>
+            <ul class="phone-list">
+              <li><svg class="icon" aria-hidden="true"><use href="icons.svg#food"/></svg><span>Canteen Lunch</span><b>₹120</b></li>
+              <li><svg class="icon" aria-hidden="true"><use href="icons.svg#transport"/></svg><span>Metro Card</span><b>₹150</b></li>
+              <li><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg><span>Stationery</span><b>₹80</b></li>
+            </ul>
+          </div>
+          <div class="hero-chip"><p>Safe to Spend Today</p><strong>₹300</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap dreams" aria-labelledby="dreams-title">
+      <div class="arc" id="dreams" role="group" aria-labelledby="dreams-title">
+        <button type="button" style="--i: 0" data-name="Concert Night" data-price="1500"><svg class="icon" aria-hidden="true"><use href="icons.svg#star"/></svg></button>
+        <button type="button" style="--i: 1" data-name="Course Books" data-price="2000"><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg></button>
+        <button type="button" style="--i: 2" data-name="New Headphones" data-price="3000"><svg class="icon" aria-hidden="true"><use href="icons.svg#headphones"/></svg></button>
+        <button type="button" style="--i: 3" data-name="College Trip" data-price="5000"><svg class="icon" aria-hidden="true"><use href="icons.svg#plane"/></svg></button>
+        <button type="button" style="--i: 4" data-name="Emergency Fund" data-price="10000"><svg class="icon" aria-hidden="true"><use href="icons.svg#shield"/></svg></button>
+        <button type="button" style="--i: 5" data-name="New Phone" data-price="15000"><svg class="icon" aria-hidden="true"><use href="icons.svg#shopping"/></svg></button>
+        <button type="button" style="--i: 6" data-name="Laptop" data-price="45000"><svg class="icon" aria-hidden="true"><use href="icons.svg#laptop"/></svg></button>
+      </div>
+      <div class="dreams-text">
+        <h2 id="dreams-title">What Are You Saving For?</h2>
+        <p id="dream-result" role="status"></p>
+        <p class="muted small-text">Pick a goal. Prices are examples.</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="calculator">
+        <div>
+          <h2>What If You Saved Just ₹50 More Every Day?</h2>
+          <label for="daily">Daily savings</label>
+          <input type="range" id="daily" min="10" max="500" step="10" value="50">
+          <p class="range-ends"><span>₹10</span><span>₹500</span></p>
+        </div>
+        <dl id="savings-results" aria-live="polite">
+          <div><dt>Daily Savings</dt><dd id="save-day"></dd></div>
+          <div><dt>Weekly Savings</dt><dd id="save-week"></dd></div>
+          <div><dt>Monthly Savings (30 Days)</dt><dd id="save-month"></dd></div>
+          <div class="highlight"><dt>Yearly Savings</dt><dd id="save-year"></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap stories" id="features">
+      <section class="story">
+        <div class="story-art">
+          <svg class="scene" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path fill="#f6dfb4" d="M0 0h400v400H0z"/><circle cx="92" cy="96" r="46" fill="#fbf1de"/>
+            <path fill="#b9794a" d="M0 286h400v114H0z"/><path fill="#a3673b" d="M0 286h400v12H0z"/>
+            <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"><path d="M134 122c-14-18 14-28 0-48M172 122c-14-18 14-28 0-48"/></g>
+            <path fill="#fdf8ee" d="M98 140h110l-13 166h-84z"/><path fill="#c8813f" d="M102 172h102l-10 126h-82z"/><path fill="#dda066" d="M102 172h102l-1 14H103z"/>
+            <rect x="262" y="52" width="92" height="112" rx="12" fill="#cfe9e6" stroke="#fdf8ee" stroke-width="10"/><path stroke="#fdf8ee" stroke-width="8" d="M308 52v112M262 108h92"/>
+          </svg>
+          <ul class="story-card">
+            <li><svg class="icon" aria-hidden="true"><use href="icons.svg#food"/></svg><span>Canteen Lunch<small>Today</small></span><b>₹120</b></li>
+            <li><svg class="icon" aria-hidden="true"><use href="icons.svg#transport"/></svg><span>Metro Card<small>Yesterday</small></span><b>₹150</b></li>
+            <li><svg class="icon" aria-hidden="true"><use href="icons.svg#entertainment"/></svg><span>Movie Ticket<small>Saturday</small></span><b>₹220</b></li>
+          </ul>
+        </div>
+        <div class="story-text">
+          <h2>Know Where Every Rupee Goes</h2>
+          <p>Add a canteen lunch or a metro ride in a few seconds. Search, sort and filter your records, or import them from a CSV file.</p>
+          <button type="button" class="outline" data-open="transactions" data-error="error-1">Track My Spending</button>
+          <p class="form-error" id="error-1" role="alert"></p>
+        </div>
+      </section>
+
+      <section class="story">
+        <div class="story-art">
+          <svg class="scene" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path fill="#bfe6d2" d="M0 0h400v400H0z"/><path fill="#a6d9c0" d="M0 0h400v120H0z"/>
+            <path fill="#123c37" d="M0 312h400v20H0z"/><path fill="#8ccbb0" d="M0 332h400v68H0z"/>
+            <g fill="#f4fbf7"><rect x="34" y="168" width="98" height="144" rx="20"/><rect x="151" y="168" width="98" height="144" rx="20"/><rect x="268" y="168" width="98" height="144" rx="20"/></g>
+            <path fill="#239b75" d="M42 236h82v54q0 14-14 14H56q-14 0-14-14z"/><path fill="#e5b96b" d="M159 200h82v90q0 14-14 14h-54q-14 0-14-14z"/><path fill="#5fb894" d="M276 264h82v26q0 14-14 14h-54q-14 0-14-14z"/>
+            <g fill="#123c37"><rect x="42" y="150" width="82" height="22" rx="7"/><rect x="159" y="150" width="82" height="22" rx="7"/><rect x="276" y="150" width="82" height="22" rx="7"/></g>
+            <g fill="#e5b96b" stroke="#c99a48" stroke-width="5"><circle cx="200" cy="106" r="21"/><circle cx="84" cy="78" r="17"/></g>
+          </svg>
+          <ul class="story-card">
+            <li class="with-meter"><span>Food<small>₹1,250 of ₹2,500</small></span><b>50%</b><span class="art-meter"><span style="width: 50%"></span></span></li>
+            <li class="with-meter"><span>Shopping<small>₹720 of ₹900</small></span><b>80%</b><span class="art-meter gold"><span style="width: 80%"></span></span></li>
+            <li class="with-meter"><span>Travel<small>₹330 of ₹1,100</small></span><b>30%</b><span class="art-meter"><span style="width: 30%"></span></span></li>
+          </ul>
+        </div>
+        <div class="story-text">
+          <h2>Make Your Allowance Last</h2>
+          <p>Share your allowance between categories. Green, amber and red show which budgets need care, and you always see how much is safe to spend each day.</p>
+          <button type="button" class="outline" data-open="budgets" data-error="error-2">Plan My Budget</button>
+          <p class="form-error" id="error-2" role="alert"></p>
+        </div>
+      </section>
+
+      <section class="story">
+        <div class="story-art">
+          <svg class="scene" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path fill="#cfe9e6" d="M0 0h400v400H0z"/><circle cx="104" cy="112" r="48" fill="#e5b96b"/>
+            <path fill="#8cc7b4" d="M0 260 110 168l90 78 100-128 100 110v172H0z"/><path fill="#f4fbf7" d="m300 118-34 44 20 12 16-12 18 16 16-20z"/>
+            <path fill="#239b75" d="M0 306q100-66 210-14t190-24v132H0z"/><path fill="#123c37" d="M0 360q130-54 240-10t160-12v62H0z"/>
+            <path fill="none" stroke="#f6dfb4" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20" d="M60 372q80-70 150-62t88-76-2-96"/>
+            <path stroke="#123c37" stroke-width="7" stroke-linecap="round" d="M300 118V58"/><path fill="#cf4037" d="m303 58 46 16-46 18z"/>
+          </svg>
+          <ul class="story-card">
+            <li class="with-meter"><span>College Trip<small>₹3,250 of ₹5,000</small></span><b>65%</b><span class="art-meter"><span style="width: 65%"></span></span></li>
+            <li class="with-meter"><span>New Headphones<small>₹2,700 of ₹3,000</small></span><b>90%</b><span class="art-meter"><span style="width: 90%"></span></span></li>
+          </ul>
+        </div>
+        <div class="story-text">
+          <h2>Turn Small Savings Into Big Plans</h2>
+          <p>Set a target and a date, and see how much to save each month. No-spend challenges and achievements help you keep going.</p>
+          <button type="button" class="outline" data-open="goals" data-error="error-3">Start a Goal</button>
+          <p class="form-error" id="error-3" role="alert"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="section tinted">
+      <div class="wrap">
+        <h2>See the Bigger Picture</h2>
+        <ul class="feature-grid">
+          <li class="card"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#analytics"/></svg></span><h3>Spending Analytics</h3><p>Understand where your money goes.</p></li>
+          <li class="card"><span class="feature-icon gold"><svg class="icon" aria-hidden="true"><use href="icons.svg#comparison"/></svg></span><h3>Monthly Comparison</h3><p>Compare expenses and savings across months.</p></li>
+          <li class="card"><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#lightbulb"/></svg></span><h3>Smart Insights</h3><p>Get suggestions based on your own spending.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section wrap" id="how">
+      <h2>How It Works</h2>
+      <ol class="steps">
+        <li class="step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#wallet"/></svg></span><p class="step-number">Step 1</p><h3>Add Your Money</h3><p>Enter your monthly allowance or income.</p></li>
+        <li class="step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#transactions"/></svg></span><p class="step-number">Step 2</p><h3>Track Your Spending</h3><p>Add expenses and organize them into categories.</p></li>
+        <li class="step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#savings"/></svg></span><p class="step-number">Step 3</p><h3>Save Smarter</h3><p>Understand your habits, watch your budgets and reach your goals.</p></li>
+      </ol>
+    </section>
+
+    <section class="section tinted" id="about">
+      <div class="wrap about">
+        <h2>About Spendora</h2>
+        <p>Spendora is a student project that helps students understand a monthly allowance, pocket money, scholarship or part-time income. It shows what you have, what you have spent and what is left, using only the records you enter.</p>
+        <p>Spendora never connects to a bank and never moves money.</p>
+      </div>
+    </section>
+
+    <section class="section wrap final">
+      <h2>Your Financially Smarter Journey Starts Here.</h2>
+      <p class="lead">Take control of your spending. Build better habits. Make every rupee count.</p>
+      <a class="button primary large start-link" href="login.html#signup">Start Managing Your Money</a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>
+        <a class="brand" href="index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect class="logo-wallet" x="2" y="7" width="28" height="20" rx="6"/><circle class="logo-coin" cx="22.8" cy="17" r="4.4"/><path class="logo-mark" d="M14 13.2c-1-1.3-2.4-1.9-4-1.9-2.2 0-3.7 1-3.7 2.7 0 3.6 7.9 1.9 7.9 5.6 0 1.8-1.6 2.9-3.9 2.9-1.8 0-3.4-.7-4.3-2.1"/></svg> Spendora</a>
+        <p>Track Every Paisa. Own Every Dream.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="index.html#about">About</a>
+        <a href="index.html#features">Features</a>
+        <a href="info.html#contact">Contact</a>
+        <a href="info.html#privacy">Privacy Policy</a>
+        <a href="info.html#terms">Terms and Conditions</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="motion.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

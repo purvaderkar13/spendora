@@ -1,0 +1,6 @@
+backend/.venv/
+backend/instance/
+__pycache__/
+backups/
+.claude/
+.env
