@@ -84,6 +84,17 @@ class AppTest(unittest.TestCase):
         reply = self.user.post("/api/logout", headers={"Origin": "https://other.example"})
         self.assertEqual(reply.status_code, 403)
 
+    def test_public_website_offers_only_the_demo(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        visitor = create_app(folder.name, online=True).test_client()
+        details = {"name": "Asha", "email": "c@example.com", "password": "test-pass-1"}
+        for address in ("/api/signup", "/api/login"):
+            self.assertEqual(visitor.post(address, json=details).status_code, 400)
+        reply = visitor.post("/api/demo", base_url="https://spendora.example")
+        self.assertIn("Secure", reply.headers["Set-Cookie"])
+        self.assertTrue(visitor.get("/api/state", base_url="https://spendora.example").json["user"]["is_demo"])
+
     # Transactions and budgets
 
     def test_expense_updates_totals(self):

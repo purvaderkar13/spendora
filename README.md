@@ -31,6 +31,21 @@ one that is not `127.0.0.1`. Windows may ask whether to allow Python on this net
 that Wi-Fi can then open the site, and the connection is not encrypted, so use only the demo or
 invented passwords. Press `Ctrl+C` to stop sharing.
 
+## Put It Online
+
+Anyone can then open Spendora with a link, on any laptop or phone, without installing anything.
+
+1. Open [render.com/deploy](https://render.com/deploy?repo=https://github.com/purvaderkar13/spendora) and
+   sign in with GitHub.
+2. Check that the plan is **Free**, then select **Apply** or **Deploy**.
+3. After a few minutes, Render shows the website's address.
+
+`render.yaml` holds the settings. The online version offers only the demo, without accounts. The free
+plan sleeps when nobody visits, so the first visit can take about a minute. Demo changes are erased
+whenever it restarts.
+
+## Tests
+
 To run the tests from the `backend` folder:
 
 ```powershell
@@ -117,8 +132,8 @@ categories. Other names become custom categories.
 Don't share or upload the `backend/instance` folder. It also holds the key that protects logins.
 The page fonts load from Google Fonts. Without internet, the site uses your computer's fonts.
 
-`python app.py` is for use on your own computer. Putting Spendora on the internet would need
-HTTPS, a production server, limits on login attempts and a way to reset passwords.
+`python app.py` is for use on your own computer. Offering real accounts on the internet would need
+storage that is not erased, limits on login attempts and a way to reset passwords.
 
 ## Files
 

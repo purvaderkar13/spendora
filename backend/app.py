@@ -1,5 +1,6 @@
 """Spendora web server: starts Flask, serves the pages, and handles accounts."""
 
+import os
 import secrets
 import sqlite3
 import sys
@@ -39,7 +40,9 @@ def start_session(user_id):
     session.permanent = True  # stay signed in for 31 days
 
 
-def create_app(data_folder=BACKEND / "instance"):
+def create_app(data_folder=BACKEND / "instance", online=False):
+    """online=True is for the public website. It offers only the demo, because free hosting
+    erases saved files whenever the site restarts, and accounts would be lost."""
     data_folder = Path(data_folder)
     data_folder.mkdir(exist_ok=True)
 
@@ -49,6 +52,7 @@ def create_app(data_folder=BACKEND / "instance"):
         DATABASE=str(data_folder / "visionex.db"),
         SECRET_KEY=get_secret_key(data_folder),
         SESSION_COOKIE_SAMESITE="Lax",
+        SESSION_COOKIE_SECURE=online,  # the public website always uses https
         MAX_CONTENT_LENGTH=2 * 1024 * 1024,  # uploads up to 2 MB
     )
     database.init_app(app)
@@ -67,12 +71,17 @@ def create_app(data_folder=BACKEND / "instance"):
 
     # ---------- Accounts ----------
 
+    @app.before_request
+    def demo_only():
+        if online and request.path in ("/api/signup", "/api/login"):
+            raise InputError("This website offers only the demo, so accounts are turned off.")
+
     @app.get("/api/me")
     def me():
         user = get_db().execute(
             "SELECT name, is_demo FROM users WHERE id = ?", (session.get("user_id"),)
         ).fetchone()
-        return jsonify(user=dict(user) if user else None)
+        return jsonify(user=dict(user) if user else None, demo_only=online)
 
     @app.post("/api/signup")
     def signup():
@@ -158,4 +167,9 @@ if __name__ == "__main__":
     # Normally only this computer can open the site. "python app.py share" also lets
     # other devices on the same Wi-Fi open it.
     share = "share" in sys.argv[1:]
-    create_app().run(host="0.0.0.0" if share else "127.0.0.1", port=5000)
+    if "online" in sys.argv[1:]:
+        # The hosting service uses this (see render.yaml). Waitress is made for real visitors.
+        from waitress import serve
+        serve(create_app(online=True), host="0.0.0.0", port=int(os.environ.get("PORT", 8000)))
+    else:
+        create_app().run(host="0.0.0.0" if share else "127.0.0.1", port=5000)

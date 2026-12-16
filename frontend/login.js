@@ -22,6 +22,7 @@ handleForm(get("signup-form"), async (values) => {
 setUpExplore();
 
 // Nobody who is signed in needs this page. Demo visitors do, to create an account.
-api("me").then(({ user }) => {
+api("me").then(({ user, demo_only }) => {
+  if (demo_only) location.replace("app.html");
   if (user && !user.is_demo) location.replace("app.html");
 }).catch(() => {});

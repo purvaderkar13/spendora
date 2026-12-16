@@ -275,3 +275,8 @@ for (const button of document.querySelectorAll("[data-action]")) {
 
 currentPage = readAddress();
 loadData();
+
+// The public website has no accounts, so don't offer to create one.
+api("me").then(({ demo_only }) => {
+  document.querySelector("#demo-bar a").hidden = demo_only;
+}).catch(() => {});

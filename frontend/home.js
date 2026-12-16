@@ -154,7 +154,12 @@ setUpExplore();
 
 // ---------- People who are already signed in ----------
 
-api("me").then(({ user }) => {
+api("me").then(({ user, demo_only }) => {
+  if (demo_only) { // the public website has no accounts
+    get("login-link").hidden = true;
+    for (const link of document.querySelectorAll(".start-link")) link.href = "app.html";
+    return;
+  }
   if (!user || user.is_demo) return;
   get("login-link").hidden = true;
   for (const link of document.querySelectorAll(".start-link")) {

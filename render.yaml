@@ -1,0 +1,14 @@
+# Settings for render.com, the service that runs the public website.
+services:
+  - type: web
+    name: spendora
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py online
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
